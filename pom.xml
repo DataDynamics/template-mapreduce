@@ -20,6 +20,7 @@
         <!-- Dependencies -->
         <slf4j.version>1.6.4</slf4j.version>
         <log4j.version>1.2.16</log4j.version>
+        <commons.lang3.version>3.11</commons.lang3.version>
         <commons.lang.version>2.6</commons.lang.version>
         <commons.logging.version>1.1.1</commons.logging.version>
         <commons.cli.version>1.4</commons.cli.version>
@@ -106,6 +107,11 @@
                             <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                             <!-- TODO : MapReduce JAR 파일에 같이 포함시켜야 하는 경우 아래 항목을 변경합니다 -->
                             <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.apache.commons</groupId>
+                                    <artifactId>commons-lang3</artifactId>
+                                    <version>${commons.lang3.version}</version>
+                                </artifactItem>
                                 <artifactItem>
                                     <groupId>com.google.guava</groupId>
                                     <artifactId>guava</artifactId>
@@ -198,6 +204,12 @@
                     <artifactId>hadoop-annotations</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>${commons.lang3.version}</version>
         </dependency>
 
         <dependency>

@@ -28,7 +28,7 @@ public class RowGenerator {
 
     public static String generate(int index, Configuration configuration) {
         // 램덤으로 생성할 데이터를 여기에서 정의한다.
-        String EQP_INDEX = "999"; // 900 ~ 999 까지 처리
+        String EQP_INDEX = String.valueOf(org.apache.commons.lang3.RandomUtils.nextInt(900, 999)); // 900 ~ 999 까지 처리
         String UNIT_INDEX = "2012";
         String TRACE_PARAM_INDEX = String.valueOf(RandomUtils.nextInt(1000000));
         String ACT_DATE = "2020-11-0" + RandomUtils.nextInt(9) + " 22:07:00";
