@@ -18,6 +18,7 @@
 package com.yourcompany.hadoop.mapreduce;
 
 import com.yourcompany.hadoop.mapreduce.aggregate.UnionDriver;
+import com.yourcompany.hadoop.mapreduce.generate.DataGeneratorDriver;
 import io.datadynamics.bigdata.mapreduce.core.Constants;
 import org.apache.hadoop.util.ProgramDriver;
 
@@ -32,6 +33,7 @@ public class MapReduceDriver {
     public static void main(String argv[]) {
         ProgramDriver programDriver = new ProgramDriver();
         try {
+            programDriver.addClass("generator", DataGeneratorDriver.class, "데이터를 생성하는 MapReduce Job");
             programDriver.addClass("union", UnionDriver.class, "작은 파일들을 HDFS Block 단위로 묶는 MapReduce Job");
             programDriver.driver(argv);
             System.exit(Constants.JOB_SUCCESS);
