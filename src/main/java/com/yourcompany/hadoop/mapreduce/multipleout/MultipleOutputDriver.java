@@ -23,6 +23,8 @@ import org.apache.hadoop.io.Text;
 import org.apache.hadoop.mapreduce.Job;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+import org.apache.hadoop.mapreduce.lib.output.MultipleOutputs;
+import org.apache.hadoop.mapreduce.lib.output.TextOutputFormat;
 import org.apache.hadoop.util.ToolRunner;
 
 import java.io.IOException;
@@ -60,6 +62,10 @@ public class MultipleOutputDriver extends org.apache.hadoop.conf.Configured
 
         // Reducer Task
         job.setNumReduceTasks(0);
+
+        MultipleOutputs.addNamedOutput(job, "a_b", TextOutputFormat.class, NullWritable.class, Text.class);
+        MultipleOutputs.addNamedOutput(job, "c_d", TextOutputFormat.class, NullWritable.class, Text.class);
+        MultipleOutputs.addNamedOutput(job, "e_f", TextOutputFormat.class, NullWritable.class, Text.class);
 
         // Run a Hadoop Job
         return job.waitForCompletion(true) ? 0 : 1;
