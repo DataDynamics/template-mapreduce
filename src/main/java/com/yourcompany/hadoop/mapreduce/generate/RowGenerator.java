@@ -46,7 +46,7 @@ public class RowGenerator {
         String CURDATE = "2021-05-12 20:03:56";
 
         String randomRecord = String.format(
-                "%s %s %s %s %s %s %s %s %s %s %s %s %s %s %s %s",
+                "%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s",
                 EQP_INDEX, UNIT_INDEX, TRACE_PARAM_INDEX, ACT_DATE, SENSOR_VALN,
                 LOT_ID, PPID, RECIPEID, CH_STEP, STEPSEQ, PART_ID, SLOT_NO, SUBSTRATE_ID, LOTTYPE, STATUS, CURDATE
         );
