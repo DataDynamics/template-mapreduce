@@ -1,6 +1,7 @@
 package com.yourcompany.hadoop.mapreduce.generate;
 
 import org.apache.commons.lang.math.RandomUtils;
+import org.apache.hadoop.conf.Configuration;
 
 import java.text.SimpleDateFormat;
 import java.util.Random;
@@ -25,9 +26,9 @@ public class RowGenerator {
     // 생성할 날짜 포맷. 날짜 포맷이 변경되는 경우 여기를 수정한다.
     private static SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
-    public static String generate(int index) {
+    public static String generate(int index, Configuration configuration) {
         // 램덤으로 생성할 데이터를 여기에서 정의한다.
-        String EQP_INDEX = "999";
+        String EQP_INDEX = "999"; // 900 ~ 999 까지 처리
         String UNIT_INDEX = "2012";
         String TRACE_PARAM_INDEX = String.valueOf(RandomUtils.nextInt(1000000));
         String ACT_DATE = "2020-11-0" + RandomUtils.nextInt(9) + " 22:07:00";

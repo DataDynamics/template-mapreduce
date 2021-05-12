@@ -17,6 +17,7 @@ import static com.yourcompany.hadoop.mapreduce.generate.RandomStackOverflowInput
 public class RandomStackoverflowRecordReader extends RecordReader<Text, NullWritable> {
 
     private int numRecordsToCreate = 0;
+    private TaskAttemptContext context;
     private int createdRecords = 0;
 
     private Text key = new Text();
@@ -24,6 +25,7 @@ public class RandomStackoverflowRecordReader extends RecordReader<Text, NullWrit
 
     @Override
     public void initialize(InputSplit split, TaskAttemptContext context) throws IOException, InterruptedException {
+        this.context = context;
 
         // 생성할 레코드의 개수
         this.numRecordsToCreate = context.getConfiguration().getInt(NUM_RECORDS_PER_TASK, -1);
@@ -41,7 +43,7 @@ public class RandomStackoverflowRecordReader extends RecordReader<Text, NullWrit
     public boolean nextKeyValue() throws IOException, InterruptedException {
         // 생성할 레코드의 개수를 지정하면 그 개수 만큼 생성한다.
         if (createdRecords < numRecordsToCreate) {
-            key.set(RowGenerator.generate(createdRecords));
+            key.set(RowGenerator.generate(createdRecords, context.getConfiguration()));
             ++createdRecords;
             return true;
         } else {
