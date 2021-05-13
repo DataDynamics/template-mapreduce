@@ -21,7 +21,7 @@ import org.apache.hadoop.io.LongWritable;
 import org.apache.hadoop.io.NullWritable;
 import org.apache.hadoop.io.Text;
 import org.apache.hadoop.mapreduce.Mapper;
-import org.apache.hadoop.mapreduce.lib.output.MultipleOutputs;
+import org.apache.hadoop.mapreduce.lib.output.ExtendedMultipleOutputs;
 
 import java.io.IOException;
 
@@ -34,11 +34,11 @@ import java.io.IOException;
  */
 public class MultipleOutputMapper extends Mapper<LongWritable, Text, NullWritable, Text> {
 
-    private MultipleOutputs<NullWritable, Text> mos;
+    private ExtendedMultipleOutputs<NullWritable, Text> mos;
 
     @Override
     protected void setup(Context context) throws IOException, InterruptedException {
-        this.mos = new MultipleOutputs<NullWritable, Text>(context);
+        this.mos = new ExtendedMultipleOutputs<NullWritable, Text>(context);
     }
 
     @Override

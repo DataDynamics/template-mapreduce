@@ -24,4 +24,7 @@ package com.yourcompany.hadoop.mapreduce;
  * @since 0.1
  */
 public class Constants {
+
+    public final static String MULTIPLE_OUTPUT_SKIP_CHECK_TOKEN = "mapreduce.multipleoutputs.namedOutput.check-token.skip";
+
 }
