@@ -26,21 +26,40 @@ public class RowGenerator {
     // 생성할 날짜 포맷. 날짜 포맷이 변경되는 경우 여기를 수정한다.
     private static SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
-    public static String generate(int index, Configuration configuration) {
+    public static int min_eqp_index = 101;
+    public static int max_eqp_index = 217;
+    public static int min_trace_param_index = 100001;
+    public static int max_trace_param_index = 100001 + 696;
+    public static int min_substrate_id = 1;
+    public static int max_substrate_id = 861;
+    public static int min_ch_step = 1;
+    public static int max_ch_step = 10;
+    public static int min_stepseq = 1;
+    public static int max_stepseq = 10;
+
+    /*
+    0. 기본 데이터
+    1. ch_step 컬럼의 값을 1씩 증가하면서 증식
+    2. stepseq 컬럼의 값을 1씩 증가하면서 증식
+    3. 2번 데이터셋을 substrate_id 컬럼의 값을 1씩 증가하면서 증식
+    4. 3번 데이터셋을 eqp_index컬럼의 값을 1씩 증가하면서 증식
+    단, eqp_index가 증가할때마다 substrate_id도 셋트로 증가해야 함.
+    */
+    public static String generate(int index, Configuration configuration, String actDate, String eqpIndex) {
         // 램덤으로 생성할 데이터를 여기에서 정의한다.
-        String EQP_INDEX = String.valueOf(org.apache.commons.lang3.RandomUtils.nextInt(900, 999)); // 900 ~ 999 까지 처리
+        String EQP_INDEX = eqpIndex;
         String UNIT_INDEX = "2012";
-        String TRACE_PARAM_INDEX = String.valueOf(RandomUtils.nextInt(1000000));
-        String ACT_DATE = "2020-11-0" + RandomUtils.nextInt(9) + " 22:07:00";
+        String TRACE_PARAM_INDEX = "" + org.apache.commons.lang3.RandomUtils.nextInt(min_trace_param_index, max_trace_param_index);
+        String ACT_DATE = actDate + " 22:07:00"; // 날짜 별 변경
         String SENSOR_VALN = "-" + RandomUtils.nextInt(9999) + "." + RandomUtils.nextInt(9999);
         String LOT_ID = "G100000000";
         String PPID = "PP1";
         String RECIPEID = "R1";
-        String CH_STEP = "1";
-        String STEPSEQ = "S101";
+        String CH_STEP = String.valueOf(org.apache.commons.lang3.RandomUtils.nextInt(min_ch_step, max_ch_step));
+        String STEPSEQ = "S" + String.format("%2d", org.apache.commons.lang3.RandomUtils.nextInt(min_stepseq, max_stepseq)); // 증가 대상
         String PART_ID = "83A";
         String SLOT_NO = "7";
-        String SUBSTRATE_ID = "G10000000000" + RandomUtils.nextInt(9);
+        String SUBSTRATE_ID = "G100000000" + String.format("%3d", org.apache.commons.lang3.RandomUtils.nextInt(min_substrate_id, max_substrate_id)); // 증가 대상
         String LOTTYPE = "Z";
         String STATUS = "T";
         String CURDATE = "2021-05-12 20:03:56";

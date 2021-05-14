@@ -12,6 +12,12 @@ import java.io.IOException;
  */
 public class FakeInputSplit extends InputSplit implements Writable {
 
+    int splitNum = 0;
+
+    public FakeInputSplit(int splitNum) {
+        this.splitNum = splitNum;
+    }
+
     @Override
     public void readFields(DataInput arg0) throws IOException {
     }

@@ -18,6 +18,7 @@
 package com.yourcompany.hadoop.mapreduce.multipleout;
 
 import org.apache.hadoop.io.LongWritable;
+import org.apache.hadoop.io.MapWritable;
 import org.apache.hadoop.io.NullWritable;
 import org.apache.hadoop.io.Text;
 import org.apache.hadoop.mapreduce.Mapper;
@@ -32,7 +33,7 @@ import java.io.IOException;
  * @author Data Dynamics
  * @version 0.1
  */
-public class MultipleOutputMapper extends Mapper<LongWritable, Text, NullWritable, Text> {
+public class MultipleOutputMapper extends Mapper<LongWritable, MapWritable, NullWritable, Text> {
 
     private ExtendedMultipleOutputs<NullWritable, Text> mos;
 
@@ -42,9 +43,11 @@ public class MultipleOutputMapper extends Mapper<LongWritable, Text, NullWritabl
     }
 
     @Override
-    protected void map(LongWritable key, Text value, Context context) throws IOException, InterruptedException {
-        String[] splitKey = key.toString().split(",");
-        mos.write(splitKey[0] + "_" + splitKey[1], NullWritable.get(), value);
+    protected void map(LongWritable key, MapWritable value, Context context) throws IOException, InterruptedException {
+        Text data = (Text) value.get("data");
+        Text actDate = (Text) value.get("act-date");
+        Text eqpIndex = (Text) value.get("eqp-index");
+        mos.write(actDate + "%" + eqpIndex + "%", NullWritable.get(), data);
     }
 
 }

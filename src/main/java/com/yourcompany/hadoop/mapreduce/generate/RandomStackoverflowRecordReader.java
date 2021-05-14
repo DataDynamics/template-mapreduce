@@ -1,5 +1,6 @@
 package com.yourcompany.hadoop.mapreduce.generate;
 
+import org.apache.hadoop.io.MapWritable;
 import org.apache.hadoop.io.NullWritable;
 import org.apache.hadoop.io.Text;
 import org.apache.hadoop.mapreduce.InputSplit;
@@ -14,14 +15,16 @@ import static com.yourcompany.hadoop.mapreduce.generate.RandomStackOverflowInput
 /**
  * 랜덤으로 데이터를 생성하기 위해서 빈 입력 파일을 처리하는 Record Reader.
  */
-public class RandomStackoverflowRecordReader extends RecordReader<Text, NullWritable> {
+public class RandomStackoverflowRecordReader extends RecordReader<MapWritable, NullWritable> {
 
     private int numRecordsToCreate = 0;
     private TaskAttemptContext context;
     private int createdRecords = 0;
 
-    private Text key = new Text();
+    private MapWritable key = new MapWritable();
     private NullWritable value = NullWritable.get();
+
+    String eqpIndex = String.valueOf(org.apache.commons.lang3.RandomUtils.nextInt(101, 217));
 
     @Override
     public void initialize(InputSplit split, TaskAttemptContext context) throws IOException, InterruptedException {
@@ -42,8 +45,11 @@ public class RandomStackoverflowRecordReader extends RecordReader<Text, NullWrit
     @Override
     public boolean nextKeyValue() throws IOException, InterruptedException {
         // 생성할 레코드의 개수를 지정하면 그 개수 만큼 생성한다.
+        String actDate = context.getConfiguration().get("act-date");
         if (createdRecords < numRecordsToCreate) {
-            key.set(RowGenerator.generate(createdRecords, context.getConfiguration()));
+            key.put(new Text("data"), new Text(RowGenerator.generate(createdRecords, context.getConfiguration(), actDate, eqpIndex)));
+            key.put(new Text("act-date"), new Text(actDate));
+            key.put(new Text("eqp-index"), new Text(eqpIndex));
             ++createdRecords;
             return true;
         } else {
@@ -53,7 +59,7 @@ public class RandomStackoverflowRecordReader extends RecordReader<Text, NullWrit
     }
 
     @Override
-    public Text getCurrentKey() throws IOException, InterruptedException {
+    public MapWritable getCurrentKey() throws IOException, InterruptedException {
         return key;
     }
 
