@@ -526,7 +526,8 @@ public class HdfsUtils {
             return;
         }
         Path target = new Path(path + "_temporary");
-        FileUtil.copyMerge(fileSystem, source, fileSystem, target, true, conf, null);
+        // FileUtil.copyMerge(fileSystem, source, fileSystem, target, true, conf, null);
+        FileUtil.copy(fileSystem, source, fileSystem, target, true, conf);
 
         // 원 소스 파일을 삭제한다.
         fileSystem.delete(source, true);

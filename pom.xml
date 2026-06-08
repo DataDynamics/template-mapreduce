@@ -43,7 +43,7 @@
                 </configuration>
             </plugin>
 
-            <plugin>
+            <!--<plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <configuration>
@@ -53,7 +53,7 @@
                         </manifest>
                     </archive>
                 </configuration>
-            </plugin>
+            </plugin>-->
 
             <!--
             <plugin>
@@ -121,6 +121,11 @@
                                     <version>${commons.cli.version}</version>
                                 </artifactItem>
                                 <artifactItem>
+                                    <groupId>org.apache.mahout.commons</groupId>
+                                    <artifactId>commons-cli</artifactId>
+                                    <version>${commons.cli2.version}</version>
+                                </artifactItem>
+                                <artifactItem>
                                     <groupId>commons-lang</groupId>
                                     <artifactId>commons-lang</artifactId>
                                     <version>${commons.lang.version}</version>
@@ -177,7 +182,7 @@
         <dependency>
             <groupId>org.apache.hadoop</groupId>
             <artifactId>hadoop-common</artifactId>
-            <version>2.6.0</version>
+            <version>3.1.1</version>
             <exclusions>
                 <exclusion>
                     <groupId>org.apache.hadoop</groupId>
@@ -189,13 +194,13 @@
         <dependency>
             <groupId>org.apache.hadoop</groupId>
             <artifactId>hadoop-hdfs</artifactId>
-            <version>2.6.0</version>
+            <version>3.1.1</version>
         </dependency>
 
         <dependency>
             <groupId>org.apache.hadoop</groupId>
             <artifactId>hadoop-mapreduce-client-jobclient</artifactId>
-            <version>2.6.0</version>
+            <version>3.1.1</version>
             <exclusions>
                 <exclusion>
                     <groupId>org.apache.hadoop</groupId>
