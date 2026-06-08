@@ -99,6 +99,7 @@ public class ParquetDriver extends AbstractJob {
         options.addOption("o", "output", true, "출력 경로 (필수)");
         options.addOption("f", "groupByField", true, "Group By의 기준이 될 Parquet 컬럼명");
         options.addOption("r", "reducer", true, "Reduce Task의 개수(기본값 1)");
+        options.addOption("s", "splitSize", true, "입력 Parquet 파일을 나눠서 읽을 Split의 크기(MB, 선택)");
         return options;
     }
 
@@ -174,6 +175,15 @@ public class ParquetDriver extends AbstractJob {
             job.setNumReduceTasks(Integer.parseInt(cmd.getOptionValue("r")));
         } else {
             job.setNumReduceTasks(1);
+        }
+
+        // 사용자가 지정한 크기(MB) 단위로 입력 Parquet을 나눠서(Split) 읽도록 한다.
+        // ParquetInputFormat은 FileInputFormat을 상속하므로 min/max Split 크기를 동일하게 설정하면
+        // HDFS 블록 크기와 무관하게 지정한 크기에 맞춰 Split이 생성된다.
+        if (cmd.hasOption("s")) {
+            long splitSize = Long.parseLong(cmd.getOptionValue("s"));
+            FileInputFormat.setMinInputSplitSize(job, splitSize);
+            FileInputFormat.setMaxInputSplitSize(job, splitSize);
         }
 
         return 0;
